@@ -1,5 +1,24 @@
 # 🏈 NFL Bracket Backend Setup Guide
 
+Playoff teams are fetched from ESPN standings for the requested season, rather
+than from the static seeds in the database. Seeds can be provisional until the
+playoff field is finalized. Bracket submissions must include an integer
+`season_year`. Deploy both the frontend and backend for the season changes.
+
+Run the playoff endpoint tests with `node --test routes/teams.test.js`.
+
+Team details and rosters use `GET /api/sports/:league/teams/:teamId` and
+`GET /api/sports/:league/teams/:teamId/roster`. Supported leagues are `nfl`,
+`nba`, `nhl`, and `mlb`; team details accept an optional `season` query.
+Successful ESPN responses are cached in each backend process for five minutes.
+Errors are not cached. Run proxy tests with `node --test routes/sports.test.js`.
+
+The existing CORS allowlist can be extended with `CORS_EXTRA_ORIGINS`, a
+comma-separated list of exact frontend origins (including scheme and port).
+For example, set it to `http://127.0.0.1:5174` if Vite uses that local origin.
+Confirm the deployed frontend origin is allowed and review ESPN's terms before
+using its endpoints in production.
+
 ## Prerequisites ✅
 - [x] Node.js installed
 - [x] Backend dependencies installed (`npm install`)

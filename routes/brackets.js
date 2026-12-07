@@ -52,13 +52,20 @@ router.get('/', async (req, res) => {
 
 // POST /api/brackets - Create a new bracket
 router.post('/', authenticateUser, async (req, res) => {
-  const { bracket_name, predictions, season_year = 2025 } = req.body;
+  const { bracket_name, predictions, season_year } = req.body;
   
   try {
     if (!bracket_name || !predictions) {
       return res.status(400).json({
         success: false,
         message: 'Bracket name and predictions are required'
+      });
+    }
+
+    if (!Number.isInteger(season_year) || season_year < 2000 || season_year > 9999) {
+      return res.status(400).json({
+        success: false,
+        message: 'A valid season year is required'
       });
     }
 

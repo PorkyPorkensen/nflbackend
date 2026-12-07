@@ -49,6 +49,9 @@ const allowedOrigins = [
   // CloudFront distribution used as API front
   'https://dt391zudkqfrk.cloudfront.net'
 ];
+if (process.env.CORS_EXTRA_ORIGINS) {
+  allowedOrigins.push(...process.env.CORS_EXTRA_ORIGINS.split(',').map(origin => origin.trim()).filter(Boolean));
+}
 
 const corsOptions = {
   origin: function(origin, callback) {
@@ -82,6 +85,7 @@ app.use((req, res, next) => {
 // Routes
 app.use('/api/health', require('./routes/health'));
 app.use('/api/teams', require('./routes/teams'));
+app.use('/api/sports', require('./routes/sports'));
 app.use('/api/brackets', require('./routes/brackets'));
 app.use('/api/my-brackets', require('./routes/my-brackets'));
 app.use('/api/user', require('./routes/users'));
@@ -98,6 +102,8 @@ app.use('*', (req, res) => {
       'GET /api/health',
       'GET /api/teams',
       'GET /api/teams/playoffs/:year',
+      'GET /api/sports/:league/teams/:teamId',
+      'GET /api/sports/:league/teams/:teamId/roster',
       'GET /api/brackets',
       'POST /api/brackets',
       'GET /api/user/brackets',
